@@ -12,3 +12,6 @@ Assistente de IA que edita a lógica em blocos do seu projeto (a parte de "quand
 
 - Só usa blocos permitidos (lista de segurança); blocos perigosos (código Java/XML direto, imports customizados etc.) são bloqueados por padrão.
 - Uso é limitado por uma cota diária de tokens por conta/aparelho.
+
+---
+Pra tarefas de layout, veja [[AI-Designer]]. Cota de uso: [[Conta-e-Login]] e [[Planos-e-Ativacao]].

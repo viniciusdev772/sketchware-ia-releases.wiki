@@ -13,3 +13,6 @@ Outros recursos:
 - Compila o APK real do projeto direto no aparelho.
 
 Veja as páginas específicas no menu ao lado pra detalhe de cada recurso.
+
+---
+Dúvida rápida? Veja [[FAQ]]. Instalar o app? Veja [[Instalacao]].
