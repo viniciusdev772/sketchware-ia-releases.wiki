@@ -2,6 +2,10 @@
 
 Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log completo de código).
 
+## v7.0.0
+
+- Corrige um crash no Editor de Lógica ao abrir eventos de determinados componentes ou projetos legados.
+
 ## v1.0.0
 
 - Rebrand: novo nome (Sketchware IA), ícone e marca.
