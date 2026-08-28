@@ -2,6 +2,50 @@
 
 Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log completo de código).
 
+## v7.1.0 — build 20260827.2238
+
+### Firebase Auth + Firebase DB (Logic Agent)
+
+- Novo evento **onWriteComplete** do Firebase DB, com sucesso/erro tratados direto no bloco de
+  lógica.
+- Corrige paridade de argumentos de evento entre Firebase Auth e Firebase DB.
+- O Logic Agent pode redirecionar `continue_task` pra outro evento — por exemplo, terminar num
+  evento de conclusão que acabou de ser registrado na mesma tarefa.
+- O AI Designer pode delegar diretamente ao evento de conclusão de um componente Firebase, sem
+  precisar passar por `continue_task`.
+- O chat de IA continua funcionando normalmente depois de ser dispensado; o Logic Agent também
+  passou a configurar o Firebase e criar novos eventos sozinho quando a tarefa pede.
+- Prompt do AI Designer reforçado contra erros comuns de uso das ferramentas de
+  delegação/aplicação/continuação de tarefa.
+- Corrige ID de widget órfão em blocos de lógica: se um widget é removido e recriado com outro id,
+  os blocos que ainda apontavam pro id antigo agora se auto-corrigem em vez de falhar.
+
+### Estabilidade
+
+- Corrige um crash ("does not support thinking") que acontecia com alguns modelos.
+- A notificação de execução em segundo plano não fica mais parada em "Iniciando…" sem nenhum sinal
+  de vida durante uma resposta demorada.
+- Corrige um crash do Editor de Lógica ao abrir eventos legados de alguns componentes/projetos.
+
+### Interface redesenhada (Material 3 Expressive)
+
+- Novo visual dos chats do AI Designer e do Logic Agent, seguindo Material 3 Expressive
+  (indicador de carregamento, chips, cantos e cores atualizados).
+- Interface dos agentes de IA totalmente traduzida pra português.
+- Botões de "Redefinir uso" e "Tem um código?" movidos pra dentro de Configurações de conexão.
+- Cada projeto agora guarda **várias conversas salvas** — dá pra trocar, criar uma nova ou excluir
+  uma conversa direto pela engrenagem.
+- Animações fluidas em toda a interface dos agentes: as bolhas de mensagem entram com movimento
+  suave, as janelas (bottom sheets) ganham efeito de profundidade — fundo desfocado de verdade e
+  recuo em escala — com uma vibração sutil ao abrir/fechar, e a resposta do agente "revela" o texto
+  saindo de um leve desfoque em vez de simplesmente aparecer.
+
+### Outras melhorias
+
+- Ícone de IA na barra de ferramentas visível em qualquer tema.
+- Atividade da IA mais fácil de acompanhar.
+- O Logic Agent roda tarefas delegadas de forma headless (sem abrir o editor) no Modo Automático.
+
 ## v7.0.0 — build 20260825.2150
 
 ### AI Designer + Logic Agent
