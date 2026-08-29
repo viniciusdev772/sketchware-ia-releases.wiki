@@ -2,6 +2,32 @@
 
 Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log completo de código).
 
+## v7.2.0 — build 20260829.1842
+
+### Logic Agent mais eficiente no Modo Automático
+
+- Removido `continue_task`: antes, cada "próximo passo" do Modo Automático encerrava a tarefa e
+  começava outra do zero (reenviando todo o contexto/prompt). Agora o Logic Agent troca de foco
+  entre eventos já configurados dentro da **mesma** tarefa — uma tarefa que mexe em vários eventos
+  (ex: configurar login do Firebase e depois tratar o resultado) roda numa única passada, gastando
+  bem menos cota.
+- Corrigido o mesmo mecanismo pra reconhecer corretamente os eventos de `RequestNetwork`,
+  `FirebaseStorage`, Giroscópio, GPS e Bluetooth — eventos que disparam repetidamente (ex: leitura
+  contínua de sensor) não são mais tratados como se fossem uma resposta única.
+
+### Colaboração entre AI Designer e Logic Agent
+
+- Novo: o Logic Agent pode pedir ao AI Designer pra criar/ajustar um widget que falta, sem o
+  usuário precisar trocar de tela — a lógica continua no mesmo turno já com o novo widget
+  disponível.
+
+### Modo de Planejamento
+
+- Ao aprovar um plano proposto pela IA, o app agora aplica automaticamente em seguida — antes era
+  preciso pedir de novo manualmente depois de aprovar.
+- O plano proposto agora aparece formatado (Markdown, lista numerada) em vez de texto cru, com um
+  campo separado pra dar feedback referenciando um passo específico do plano.
+
 ## v7.1.0 — build 20260827.2238
 
 ### Firebase Auth + Firebase DB (Logic Agent)
