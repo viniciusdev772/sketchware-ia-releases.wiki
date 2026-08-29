@@ -23,10 +23,11 @@ Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log co
 
 ### Modo de Planejamento
 
-- Ao aprovar um plano proposto pela IA, o app agora aplica automaticamente em seguida — antes era
-  preciso pedir de novo manualmente depois de aprovar.
-- O plano proposto agora aparece formatado (Markdown, lista numerada) em vez de texto cru, com um
-  campo separado pra dar feedback referenciando um passo específico do plano.
+- Quando você aprova um plano da IA, ela já parte pra aplicar na hora — não precisa mais mandar
+  pedir de novo depois de aprovar.
+- O plano agora vem bonitinho, formatado em lista numerada, em vez de texto cru — e tem um campo
+  separado pra você dar feedback apontando um passo específico, se quiser ajustar algo antes de
+  aprovar.
 
 ## v7.1.0 — build 20260827.2238
 
