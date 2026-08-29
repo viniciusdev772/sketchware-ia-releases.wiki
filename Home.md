@@ -9,6 +9,7 @@ Editor visual de apps Android (blocos + layout drag-and-drop) com dois assistent
 | Ver tudo que o app faz | [[Recursos]] |
 | Entender o AI Designer | [[AI-Designer]] |
 | Entender o Logic Agent | [[Logic-Agent]] |
+| Ver telas reais do app | [[Screenshots]] |
 | Login, sessão, recompensa diária | [[Conta-e-Login]] |
 | Ativar plano pago | [[Planos-e-Ativacao]] |
 | Ver o que mudou entre versões | [[Changelog]] |
