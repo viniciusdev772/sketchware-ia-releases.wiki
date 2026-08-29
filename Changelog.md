@@ -2,7 +2,7 @@
 
 Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log completo de código).
 
-## v7.2.0 — build 20260829.1842
+## v7.2.0 — build 20260829.1842 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.2.0-build.20260829.1842/app-release.apk)
 
 ### Logic Agent mais eficiente no Modo Automático
 
@@ -29,7 +29,7 @@ Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log co
   campo separado pra você dar feedback apontando um passo específico, se quiser ajustar algo antes
   de aprovar.
 
-## v7.1.0 — build 20260827.2238
+## v7.1.0 — build 20260827.2238 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.1.0-build.20260827.2238/app-release.apk)
 
 ### Firebase Auth + Firebase DB (Logic Agent)
 
@@ -73,7 +73,7 @@ Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log co
 - Atividade da IA mais fácil de acompanhar.
 - O Logic Agent roda tarefas delegadas de forma headless (sem abrir o editor) no Modo Automático.
 
-## v7.0.0 — build 20260825.2150
+## v7.0.0 — build 20260825.2150 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.0.0-build.20260825.2150/app-release.apk)
 
 ### AI Designer + Logic Agent
 
@@ -96,7 +96,7 @@ Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log co
 - Corrige um crash no Editor de Lógica ao abrir eventos de determinados componentes ou projetos
   legados.
 
-## v1.0.0
+## v1.0.0 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v1.0.0/app-release.apk)
 
 - Rebrand: novo nome (Sketchware IA), ícone e marca.
 - Ativação de plano pago por código de resgate (bottom sheet).
