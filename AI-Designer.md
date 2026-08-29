@@ -6,7 +6,10 @@ Assistente de IA que edita a tela (layout) do seu projeto direto na árvore de v
 
 - Adiciona, move, remove e ajusta propriedades de views.
 - Inspeciona a árvore atual antes de decidir o que mudar.
+- Pergunta antes de adivinhar quando o pedido é ambíguo, com opções pra tocar ou campo de texto.
 - Roda em Modo Automático pra tarefas maiores, continuando sozinho até terminar.
+- No Modo de Planejamento, primeiro explora o projeto e mostra um plano pra você aprovar (ou dar
+  feedback) antes de aplicar qualquer coisa.
 - Pode delegar parte da tarefa pro Logic Agent quando o pedido envolve lógica, não só layout.
 
 ## Limites

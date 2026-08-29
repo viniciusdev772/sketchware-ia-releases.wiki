@@ -6,7 +6,13 @@ Assistente de IA que edita a lógica em blocos do seu projeto (a parte de "quand
 
 - Cria variáveis, componentes e blocos de evento/ação.
 - Aplica as mudanças uma operação por vez, com preview ao vivo no editor.
-- Roda em Modo Automático pra tarefas maiores, continuando sozinho até terminar.
+- Pergunta antes de adivinhar quando o pedido é ambíguo, com opções pra tocar ou campo de texto.
+- Roda em Modo Automático pra tarefas maiores, continuando sozinho até terminar, inclusive
+  alternando entre vários eventos configurados na mesma tarefa quando precisa.
+- No Modo Automático, pode pedir ao AI Designer pra criar ou ajustar um widget que falta, sem você
+  precisar trocar de tela.
+- No Modo de Planejamento, primeiro explora o projeto e mostra um plano pra você aprovar (ou dar
+  feedback) antes de aplicar qualquer coisa.
 
 ## Limites
 

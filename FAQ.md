@@ -12,6 +12,9 @@ Cota diária maior de tokens de IA pro AI Designer e Logic Agent. Ver [[Planos-e
 **AI Designer e Logic Agent funcionam offline?**
 Não, os dois dependem de conexão com a internet (falam com o serviço de IA do app).
 
+**O que é o Modo Automático e o Modo de Planejamento?**
+Automático: o agente vai fazendo e aplicando sozinho até terminar a tarefa, sem pedir confirmação a cada passo. Planejamento: o agente só explora o projeto e mostra um plano pra você aprovar ou pedir ajuste antes de aplicar qualquer coisa. Ver [[AI-Designer]] e [[Logic-Agent]].
+
 **Achei um bug, onde reporto?**
 Aba [Discussions](../discussions) deste repositório, categoria de suporte/dúvidas.
 
