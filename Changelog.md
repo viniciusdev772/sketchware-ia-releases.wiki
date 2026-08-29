@@ -14,6 +14,11 @@ Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log co
 - Corrigido o mesmo mecanismo pra reconhecer corretamente os eventos de `RequestNetwork`,
   `FirebaseStorage`, Giroscópio, GPS e Bluetooth. Eventos que disparam repetidamente, como leitura
   contínua de sensor, não são mais tratados como se fossem uma resposta única.
+- Corrigido um bug em que o AI Designer delegando uma tarefa pro Logic Agent (Modo Automático)
+  desativava sem avisar a troca de foco entre eventos. Isso fazia o agente configurar parte da
+  lógica e pedir pra você terminar manualmente no editor um evento que ele já podia ter concluído
+  sozinho, como popular `onCreateUserComplete` do Firebase Auth. Agora funciona igual a um turno
+  normal do Logic Agent.
 
 ### Colaboração entre AI Designer e Logic Agent
 
@@ -28,6 +33,10 @@ Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log co
 - O plano agora vem bonitinho, formatado em lista numerada, em vez de texto cru. Também tem um
   campo separado pra você dar feedback apontando um passo específico, se quiser ajustar algo antes
   de aprovar.
+
+### Traduções
+
+- O resumo "O que isso muda" (lista de operações aplicadas pela IA) agora aparece em português.
 
 ## v7.1.0 — build 20260827.2238 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.1.0-build.20260827.2238/app-release.apk)
 
