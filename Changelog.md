@@ -6,28 +6,28 @@ Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log co
 
 ### Logic Agent mais eficiente no Modo Automático
 
-- Removido `continue_task`: antes, cada "próximo passo" do Modo Automático encerrava a tarefa e
-  começava outra do zero (reenviando todo o contexto/prompt). Agora o Logic Agent troca de foco
-  entre eventos já configurados dentro da **mesma** tarefa — uma tarefa que mexe em vários eventos
-  (ex: configurar login do Firebase e depois tratar o resultado) roda numa única passada, gastando
-  bem menos cota.
+- Removido `continue_task`. Antes, cada "próximo passo" do Modo Automático encerrava a tarefa e
+  começava outra do zero, reenviando todo o contexto e o prompt. Agora o Logic Agent troca de foco
+  entre eventos já configurados dentro da **mesma** tarefa, então uma tarefa que mexe em vários
+  eventos (ex: configurar login do Firebase e depois tratar o resultado) roda numa única passada,
+  gastando bem menos cota.
 - Corrigido o mesmo mecanismo pra reconhecer corretamente os eventos de `RequestNetwork`,
-  `FirebaseStorage`, Giroscópio, GPS e Bluetooth — eventos que disparam repetidamente (ex: leitura
-  contínua de sensor) não são mais tratados como se fossem uma resposta única.
+  `FirebaseStorage`, Giroscópio, GPS e Bluetooth. Eventos que disparam repetidamente, como leitura
+  contínua de sensor, não são mais tratados como se fossem uma resposta única.
 
 ### Colaboração entre AI Designer e Logic Agent
 
-- Novo: o Logic Agent pode pedir ao AI Designer pra criar/ajustar um widget que falta, sem o
-  usuário precisar trocar de tela — a lógica continua no mesmo turno já com o novo widget
+- Novo: o Logic Agent pode pedir ao AI Designer pra criar ou ajustar um widget que falta, sem o
+  usuário precisar trocar de tela. A lógica continua no mesmo turno, já com o novo widget
   disponível.
 
 ### Modo de Planejamento
 
-- Quando você aprova um plano da IA, ela já parte pra aplicar na hora — não precisa mais mandar
+- Quando você aprova um plano da IA, ela já parte pra aplicar na hora. Não precisa mais mandar
   pedir de novo depois de aprovar.
-- O plano agora vem bonitinho, formatado em lista numerada, em vez de texto cru — e tem um campo
-  separado pra você dar feedback apontando um passo específico, se quiser ajustar algo antes de
-  aprovar.
+- O plano agora vem bonitinho, formatado em lista numerada, em vez de texto cru. Também tem um
+  campo separado pra você dar feedback apontando um passo específico, se quiser ajustar algo antes
+  de aprovar.
 
 ## v7.1.0 — build 20260827.2238
 
