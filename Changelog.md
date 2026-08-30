@@ -2,6 +2,59 @@
 
 Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log completo de código).
 
+## v7.2.0 — build 20260830.0052 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.2.0-build.20260830.0052/app-release.apk)
+
+### Pergunta da IA com visual próprio
+
+- A pergunta que a IA faz ao usuário agora é renderizada em um componente com suporte a estilo
+  próprio. Cada chamada pode receber cores, gradiente, animação, frase de efeito e um ícone
+  específico, definidos pela própria IA no momento da pergunta.
+- O conteúdo enviado pela IA é tratado como texto puro em todos os campos. Não existe caminho para
+  inserir código ou marcação através do estilo ou das perguntas.
+
+## v7.2.0 — build 20260830.0034 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.2.0-build.20260830.0034/app-release.apk)
+
+### Pergunta da IA em lote
+
+- A ferramenta de pergunta ao usuário passa a aceitar várias perguntas em uma única chamada, cada
+  uma com resposta livre, escolha única ou múltipla escolha, conforme a necessidade.
+- Entradas com pequenas inconsistências são corrigidas automaticamente pelo aplicativo, sem exigir
+  uma nova rodada de comunicação com o modelo.
+
+## v7.2.0 — build 20260830.0021 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.2.0-build.20260830.0021/app-release.apk)
+
+### Aviso de evento incompleto no Logic Agent
+
+- Corrigido um caso em que o Logic Agent trocava de evento durante uma tarefa do Modo Automático e
+  finalizava sem aplicar nenhuma alteração no novo evento, reportando a tarefa como concluída mesmo
+  assim. Agora o aplicativo identifica essa situação e avisa qual evento ficou pendente.
+
+## v7.2.0 — build 20260829.2342 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.2.0-build.20260829.2342/app-release.apk)
+
+### Logic Agent mais confiável na montagem de blocos
+
+- A documentação interna usada pelo Logic Agent foi revisada e ampliada, com a ordem exata de
+  parâmetros de blocos como RequestNetwork, Firebase e Timer, além das regras de encadeamento de
+  blocos de controle como condicional, repetição e seleção múltipla.
+- Identificado e documentado um comportamento silencioso do Firebase Auth, em que os blocos de
+  criação e login de usuário não geram nenhum código quando o campo de email ou senha recebe um
+  texto vazio.
+
+## v7.2.0 — build 20260829.2300 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.2.0-build.20260829.2300/app-release.apk)
+
+### Correção de blocos órfãos no Logic Agent
+
+- Corrigido um problema em que a remoção ou a edição de um bloco no Logic Agent podia deixar outro
+  bloco solto e sem conexão no evento, mesmo depois da operação concluída com sucesso.
+
+## v7.2.0 — build 20260829.2223 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.2.0-build.20260829.2223/app-release.apk)
+
+### Correção do RequestNetwork
+
+- Corrigido um problema em que os eventos onResponse e onErrorResponse do RequestNetwork podiam
+  abrir sem os blocos de argumento correspondentes, tanto no editor visual quanto quando criados
+  pelo próprio Logic Agent.
+
 ## v7.2.0 — build 20260829.1842 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.2.0-build.20260829.1842/app-release.apk)
 
 ### Logic Agent mais eficiente no Modo Automático
