@@ -1,6 +1,8 @@
 # Planos e Ativação
 
-Planos pagos aumentam a cota diária de tokens de IA (AI Designer / Logic Agent).
+Um código de resgate credita tokens de IA na conta (AI Designer / Logic Agent). É a única forma de
+somar tokens: não há cota grátis. O saldo creditado não expira e não reinicia — o que limita a
+velocidade de gasto são as janelas de uso (sessão de 5 h, semana e mês), não o saldo.
 
 ## Como ativar
 

@@ -2,6 +2,106 @@
 
 Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log completo de código).
 
+---
+
+# 🚀 v8.0.0 — build 20260901.2020 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v8.0.0-build.20260901.2020/app-release.apk)
+
+**A maior versão do Sketchware IA até agora.** Seis lojas de conteúdo dentro do app, os dois
+agentes de IA unificados em um chat só, a loja de Projetos funcionando pela primeira vez e todo o
+sistema de créditos refeito.
+
+## 🏪 Cinco lojas de conteúdo novas
+
+Conteúdo pronto pra baixar e aplicar, cada loja no lugar onde ela faz sentido — não existe uma tela
+central de "loja" que você precisa procurar:
+
+| Loja | Onde fica |
+|---|---|
+| **Bibliotecas locais** | botão em *Gerenciar Bibliotecas Locais* |
+| **Snippets de lógica** | item de menu no *Editor de Lógica* |
+| **Receitas de IA** | opções de envio do chat de IA |
+| **Custom Views** | item de menu no *Editor de Layout* |
+| **Temas** | ao lado do tema aleatório em *Configurações do Projeto* |
+
+- **Snippet de lógica aplica sem gastar cota.** Os blocos entram direto no evento aberto, sem
+  nenhuma chamada de IA.
+- **Ver antes de aplicar.** Tocar num Custom View abre uma prévia com o layout renderizado na hora,
+  montado numa árvore vazia — nunca nas suas views. Só o botão *Aplicar* mexe na sua tela. Na loja
+  de Receitas de IA, o toque abre o prompt inteiro pra você ler; antes ele ia direto pro chat e
+  gastava cota sem ninguém ter lido a receita.
+- **Publicar é um formulário por loja**, não um campo de JSON: o Snippet captura os blocos do evento
+  que você está editando, o Custom View captura a tela inteira e mostra a prévia visual junto do XML
+  gerado, e o Tema tem cinco campos de cor com amostra ao vivo.
+- **Miniaturas de verdade.** Publicar um Custom View renderiza a própria view e manda a imagem.
+  Onde não existe imagem, entra um bloco colorido com a inicial do título no lugar do boneco
+  genérico do Android.
+- **Estado vazio com saída**: ícone, explicação e o botão *Publicar o primeiro*.
+
+## 📦 Loja de Projetos: funcionando pela primeira vez
+
+A aba *Store* chamava uma API de terceiro (sketchub.in) atrás de uma chave que nunca esteve
+configurada, e o botão de download era um texto fixo dizendo "indisponível no momento". Nada ali
+funcionava.
+
+- Agora roda no nosso próprio backend. Baixar um projeto traz o `.swb` — o mesmo formato do
+  Backup/Restauração do app — e restaura como um projeto novo na sua lista.
+- **Publicar um projeto** pelo menu do próprio projeto: ele é empacotado igual a um backup, as telas
+  reais do app são capturadas e enviadas junto, e a primeira captura vira a imagem do cartão.
+- **Tela redesenhada**: carregando, vazio e erro com botão de tentar de novo, puxar-para-atualizar,
+  seções que somem quando não têm nada (o cabeçalho *Editor's Choice* não fica mais pairando sobre
+  o vazio), cartão com autor, downloads e tamanho, e a barra de busca — que era decorativa e rolava
+  pra fora da tela — fixa e ligada à busca de verdade.
+- Corrigidos dois bugs achados testando em aparelho real (MIUI/Android 15): um `SecurityException`
+  do gerenciador de downloads e um caso em que o download terminava mas o projeto nunca era
+  restaurado.
+
+## 💬 Os dois agentes num chat só
+
+- **Acabou a delegação escondida.** O AI Designer não repassa mais a tarefa pro Logic Agent por
+  baixo dos panos. No lugar, o chat tem um seletor **Design | Lógica** e, ao escolher Lógica, um
+  menu com os eventos da tela — configurados primeiro, views antes de componentes.
+- **Um chip de contexto** diz quem responde e, no modo Lógica, em qual evento a lógica vai ser
+  escrita. Escolher o evento é o que seleciona o agente, então o estado "Lógica sem evento" — que o
+  botão de enviar rejeitava — deixou de existir.
+- O menu virou uma lista Material 3 de verdade: ícone por linha, selo *configurado*, e o alvo atual
+  destacado. Ele abre por cima do campo de texto, em vez de cobrir o editor inteiro.
+- Sobraram cerca de **190dp de altura** pra conversa: o modo saiu de cima da lista de mensagens, e
+  as explicações viraram dica de toque longo em vez de parágrafo fixo.
+- **O botão Parar agora para de verdade.** Antes ele marcava a tarefa como cancelada e mesmo assim
+  terminava o turno e aplicava as mudanças.
+- Sem a delegação aninhada, o Logic Agent recebeu de volta a criação de Custom View e a inspeção de
+  eventos, que ficavam desligadas no turno delegado.
+
+## 🎟️ Créditos e limites refeitos
+
+- **Não existe mais cota grátis nem recompensa diária.** Um código de resgate é a única forma de
+  somar tokens na conta. O saldo resgatado não expira e não reinicia.
+- **A janela virou um teto de sessão de 5 milhões de tokens**, contando tudo o que foi gasto dentro
+  dela. Ter saldo alto não aumenta esse teto — ele decide a velocidade, não o total.
+- **Limites empilhados**: além da sessão, agora existem um limite semanal e um mensal. Cada um é
+  independente, com contador e reinício próprios, porque uma semana estourada não diz nada sobre a
+  sessão.
+- **Tela "Seus tokens" nova**: lista todos os limites em vigor, marca qual deles está segurando o
+  total e explica a diferença que um número sozinho não conta — janela esgotada reabre no relógio,
+  saldo zerado só um código resolve.
+- **Aviso de custo por modelo.** Um modelo pode custar várias vezes o próprio número de tokens. O
+  aviso agora aparece embaixo do seletor de modelo, na hora da escolha, e não depois da cobrança.
+- Corrigido: a linha de cota mostrava **"0 restantes"** sempre que o saldo do plano cobria a sessão
+  inteira, enquanto a tela de detalhes, a um toque de distância, mostrava milhões disponíveis.
+- Corrigido: a mesma quantia era contada duas vezes na linha de resumo, somando saldo do plano com
+  um total que já o incluía.
+
+## 🐞 Outras correções
+
+- Um snippet inserido no primeiro bloco de um evento vazio era salvo corretamente, mas sumia da tela
+  ao recarregar o editor. O bug era antigo e afetava também a aplicação manual da IA, o Modo
+  Automático e as execuções em segundo plano.
+- Itens das lojas de Bibliotecas, Receitas e Custom Views vinham com identificador em branco e eram
+  silenciosamente descartados de todas as listas.
+
+---
+
+
 ## v7.2.0 — build 20260830.0052 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.2.0-build.20260830.0052/app-release.apk)
 
 ### Pergunta da IA com visual próprio

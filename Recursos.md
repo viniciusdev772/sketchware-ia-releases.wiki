@@ -15,8 +15,8 @@ Os dois assistentes compartilham alguns modos de trabalho:
 Outros recursos:
 
 - Conta com login, sessão persistente e revogação ao sair.
-- Recompensa diária de tokens de IA, resgatada manualmente.
-- Planos pagos ativáveis por código de resgate.
+- Tokens de IA creditados por código de resgate, com limites de sessão, semana e mês.
+- Seis lojas de conteúdo dentro do app: projetos, bibliotecas locais, snippets de lógica, receitas de IA, custom views e temas.
 - Compila o APK real do projeto direto no aparelho.
 
 Veja as páginas específicas no menu ao lado pra detalhe de cada recurso.

@@ -15,7 +15,7 @@ Assistente de IA que edita a tela (layout) do seu projeto direto na árvore de v
 ## Limites
 
 - Segue as regras de estrutura de views do editor (nem toda combinação de widget/layout é válida).
-- Uso é limitado por uma cota diária de tokens por conta/aparelho.
+- Uso é limitado pelos tokens resgatados na conta e pelas janelas de sessão, semana e mês.
 
 ---
 Pra tarefas de lógica, veja [[Logic-Agent]]. Cota de uso: [[Conta-e-Login]] e [[Planos-e-Ativacao]].

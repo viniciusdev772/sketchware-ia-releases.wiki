@@ -4,10 +4,10 @@
 O APK publicado aqui vem só das Releases deste repositório, geradas a partir do código-fonte. Ainda assim, o Android vai te avisar sobre "fonte desconhecida" — isso é comportamento padrão pra qualquer app fora da Play Store, não é um alerta de vírus.
 
 **Preciso de conta pra usar?**
-Não. Sem login o app funciona, com uma cota diária de IA menor vinculada só ao aparelho. Ver [[Conta-e-Login]].
+Pro editor, não. Pra IA, sim: os tokens vêm de um código de resgate preso à conta, e sem saldo nenhum pedido de IA passa. Ver [[Conta-e-Login]].
 
-**O que ganho com plano pago?**
-Cota diária maior de tokens de IA pro AI Designer e Logic Agent. Ver [[Planos-e-Ativacao]].
+**O que ganho com um código de resgate?**
+Tokens de IA creditados na conta pro AI Designer e Logic Agent. Não há cota grátis, então é a única forma de usar os agentes. Ver [[Planos-e-Ativacao]].
 
 **AI Designer e Logic Agent funcionam offline?**
 Não, os dois dependem de conexão com a internet (falam com o serviço de IA do app).
