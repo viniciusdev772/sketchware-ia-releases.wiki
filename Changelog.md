@@ -2,104 +2,102 @@
 
 Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log completo de código).
 
----
+# v8.0.0, build 20260901.2020
 
-# 🚀 v8.0.0 — build 20260901.2020 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v8.0.0-build.20260901.2020/app-release.apk)
+[Baixar o APK](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v8.0.0-build.20260901.2020/app-release.apk)
 
-**A maior versão do Sketchware IA até agora.** Seis lojas de conteúdo dentro do app, os dois
-agentes de IA unificados em um chat só, a loja de Projetos funcionando pela primeira vez e todo o
+A maior versão do Sketchware IA até agora. São seis lojas de conteúdo dentro do app, os dois
+agentes de IA reunidos em um chat só, a loja de Projetos funcionando pela primeira vez e todo o
 sistema de créditos refeito.
 
-## 🏪 Cinco lojas de conteúdo novas
+## Cinco lojas de conteúdo novas
 
-Conteúdo pronto pra baixar e aplicar, cada loja no lugar onde ela faz sentido — não existe uma tela
-central de "loja" que você precisa procurar:
+Agora dá para baixar conteúdo pronto e aplicar no seu projeto. Cada loja fica dentro da tela onde
+você já ia usar aquilo, então você não precisa procurar uma tela central de loja.
 
-| Loja | Onde fica |
-|---|---|
-| **Bibliotecas locais** | botão em *Gerenciar Bibliotecas Locais* |
-| **Snippets de lógica** | item de menu no *Editor de Lógica* |
-| **Receitas de IA** | opções de envio do chat de IA |
-| **Custom Views** | item de menu no *Editor de Layout* |
-| **Temas** | ao lado do tema aleatório em *Configurações do Projeto* |
+1. Bibliotecas locais, pelo botão em Gerenciar Bibliotecas Locais.
+2. Snippets de lógica, pelo menu do Editor de Lógica.
+3. Receitas de IA, pelas opções de envio do chat de IA.
+4. Custom Views, pelo menu do Editor de Layout.
+5. Temas, ao lado do tema aleatório em Configurações do Projeto.
 
-- **Snippet de lógica aplica sem gastar cota.** Os blocos entram direto no evento aberto, sem
-  nenhuma chamada de IA.
-- **Ver antes de aplicar.** Tocar num Custom View abre uma prévia com o layout renderizado na hora,
-  montado numa árvore vazia — nunca nas suas views. Só o botão *Aplicar* mexe na sua tela. Na loja
-  de Receitas de IA, o toque abre o prompt inteiro pra você ler; antes ele ia direto pro chat e
-  gastava cota sem ninguém ter lido a receita.
-- **Publicar é um formulário por loja**, não um campo de JSON: o Snippet captura os blocos do evento
-  que você está editando, o Custom View captura a tela inteira e mostra a prévia visual junto do XML
-  gerado, e o Tema tem cinco campos de cor com amostra ao vivo.
-- **Miniaturas de verdade.** Publicar um Custom View renderiza a própria view e manda a imagem.
-  Onde não existe imagem, entra um bloco colorido com a inicial do título no lugar do boneco
-  genérico do Android.
-- **Estado vazio com saída**: ícone, explicação e o botão *Publicar o primeiro*.
+O que isso muda na prática.
 
-## 📦 Loja de Projetos: funcionando pela primeira vez
+1. Baixar um snippet de lógica não gasta nada da sua cota. Os blocos entram direto no evento que
+   você tem aberto, sem nenhuma chamada de IA.
+2. Você vê antes de aplicar. Tocar em um Custom View abre uma prévia com o layout montado na hora,
+   em uma tela vazia, nunca nas suas views. Só o botão Aplicar mexe no seu projeto.
+3. Tocar em uma Receita de IA abre o prompt inteiro para você ler antes. Antes disso a receita ia
+   direto para o chat e já gastava cota, sem você ter lido o que ela pedia.
+4. Publicar virou um formulário simples em cada loja, no lugar de um campo de JSON. O snippet
+   captura sozinho os blocos do evento que você está editando, o Custom View captura a tela e te
+   mostra a prévia visual junto do XML, e o tema tem cinco campos de cor com amostra ao vivo.
+5. As miniaturas passaram a ser imagens de verdade, renderizadas na hora de publicar. Quando um
+   item não tem imagem, aparece um bloco colorido com a inicial do título no lugar do boneco
+   genérico do Android.
+6. Loja vazia agora te mostra o que fazer, com ícone, explicação e o botão Publicar o primeiro.
 
-A aba *Store* chamava uma API de terceiro (sketchub.in) atrás de uma chave que nunca esteve
-configurada, e o botão de download era um texto fixo dizendo "indisponível no momento". Nada ali
-funcionava.
+## A loja de Projetos funciona pela primeira vez
 
-- Agora roda no nosso próprio backend. Baixar um projeto traz o `.swb` — o mesmo formato do
-  Backup/Restauração do app — e restaura como um projeto novo na sua lista.
-- **Publicar um projeto** pelo menu do próprio projeto: ele é empacotado igual a um backup, as telas
-  reais do app são capturadas e enviadas junto, e a primeira captura vira a imagem do cartão.
-- **Tela redesenhada**: carregando, vazio e erro com botão de tentar de novo, puxar-para-atualizar,
-  seções que somem quando não têm nada (o cabeçalho *Editor's Choice* não fica mais pairando sobre
-  o vazio), cartão com autor, downloads e tamanho, e a barra de busca — que era decorativa e rolava
-  pra fora da tela — fixa e ligada à busca de verdade.
-- Corrigidos dois bugs achados testando em aparelho real (MIUI/Android 15): um `SecurityException`
-  do gerenciador de downloads e um caso em que o download terminava mas o projeto nunca era
-  restaurado.
+A aba Store buscava os projetos em um serviço de terceiro que nunca esteve configurado, e o botão
+de baixar era um texto fixo dizendo que estava indisponível. Nada ali funcionava de verdade.
 
-## 💬 Os dois agentes num chat só
+1. Agora a loja roda no nosso próprio servidor. Baixar um projeto traz o mesmo arquivo de backup
+   que o app já usa em Backup e Restauração, e ele é restaurado como um projeto novo na sua lista.
+2. Você pode publicar um projeto seu pelo menu dele. O app empacota igual a um backup, tira as
+   telas reais do seu projeto e envia junto, e a primeira captura vira a imagem do card.
+3. A tela foi redesenhada. Tem carregando, tem tela vazia, tem erro com botão de tentar de novo, e
+   dá para puxar para atualizar. As seções sem nada dentro somem, então o título da seção de
+   destaques não fica mais pairando sobre o vazio.
+4. A barra de pesquisa era só um enfeite que rolava para fora da tela. Agora ela fica fixa no topo
+   e abre a busca de verdade.
+5. Dois problemas foram corrigidos em celular real, com MIUI e Android 15. Um deles derrubava o
+   download com erro de permissão, e o outro deixava o download terminar sem nunca restaurar o
+   projeto.
 
-- **Acabou a delegação escondida.** O AI Designer não repassa mais a tarefa pro Logic Agent por
-  baixo dos panos. No lugar, o chat tem um seletor **Design | Lógica** e, ao escolher Lógica, um
-  menu com os eventos da tela — configurados primeiro, views antes de componentes.
-- **Um chip de contexto** diz quem responde e, no modo Lógica, em qual evento a lógica vai ser
-  escrita. Escolher o evento é o que seleciona o agente, então o estado "Lógica sem evento" — que o
-  botão de enviar rejeitava — deixou de existir.
-- O menu virou uma lista Material 3 de verdade: ícone por linha, selo *configurado*, e o alvo atual
-  destacado. Ele abre por cima do campo de texto, em vez de cobrir o editor inteiro.
-- Sobraram cerca de **190dp de altura** pra conversa: o modo saiu de cima da lista de mensagens, e
-  as explicações viraram dica de toque longo em vez de parágrafo fixo.
-- **O botão Parar agora para de verdade.** Antes ele marcava a tarefa como cancelada e mesmo assim
-  terminava o turno e aplicava as mudanças.
-- Sem a delegação aninhada, o Logic Agent recebeu de volta a criação de Custom View e a inspeção de
-  eventos, que ficavam desligadas no turno delegado.
+## Os dois agentes de IA em um chat só
 
-## 🎟️ Créditos e limites refeitos
+1. Acabou a delegação escondida. Antes o AI Designer repassava a tarefa para o Logic Agent por
+   baixo dos panos, sem você saber. Agora o chat tem um seletor de Design ou Lógica, e ao escolher
+   Lógica aparece a lista dos eventos da sua tela.
+2. Um chip no chat mostra quem vai responder e, no modo Lógica, em qual evento a lógica vai ser
+   escrita. Escolher o evento já seleciona o agente, então não dá mais para ficar preso no estado
+   de Lógica sem evento, que o botão de enviar recusava.
+3. Esse menu virou uma lista de verdade, com ícone em cada linha, um selo dizendo quais eventos já
+   estão configurados e destaque no evento escolhido. Ele abre em cima do campo de texto, no lugar
+   de cobrir o editor inteiro.
+4. Sobrou bastante espaço para a conversa. O seletor saiu de cima da lista de mensagens e as
+   explicações viraram dica de toque longo, no lugar de um parágrafo fixo ocupando a tela.
+5. O botão Parar agora para de verdade. Antes ele marcava a tarefa como cancelada e mesmo assim
+   terminava e aplicava as mudanças no seu projeto.
 
-- **Não existe mais cota grátis nem recompensa diária.** Um código de resgate é a única forma de
-  somar tokens na conta. O saldo resgatado não expira e não reinicia.
-- **A janela virou um teto de sessão de 5 milhões de tokens**, contando tudo o que foi gasto dentro
-  dela. Ter saldo alto não aumenta esse teto — ele decide a velocidade, não o total.
-- **Limites empilhados**: além da sessão, agora existem um limite semanal e um mensal. Cada um é
-  independente, com contador e reinício próprios, porque uma semana estourada não diz nada sobre a
-  sessão.
-- **Tela "Seus tokens" nova**: lista todos os limites em vigor, marca qual deles está segurando o
-  total e explica a diferença que um número sozinho não conta — janela esgotada reabre no relógio,
-  saldo zerado só um código resolve.
-- **Aviso de custo por modelo.** Um modelo pode custar várias vezes o próprio número de tokens. O
-  aviso agora aparece embaixo do seletor de modelo, na hora da escolha, e não depois da cobrança.
-- Corrigido: a linha de cota mostrava **"0 restantes"** sempre que o saldo do plano cobria a sessão
-  inteira, enquanto a tela de detalhes, a um toque de distância, mostrava milhões disponíveis.
-- Corrigido: a mesma quantia era contada duas vezes na linha de resumo, somando saldo do plano com
-  um total que já o incluía.
+## Créditos e limites refeitos
 
-## 🐞 Outras correções
+1. Não existe mais cota grátis nem recompensa diária. Um código de resgate passou a ser a única
+   forma de colocar tokens na conta, e esse saldo não expira e não reinicia.
+2. A janela de uso virou um teto de sessão de 5 milhões de tokens, contando tudo que foi gasto
+   dentro dela. Ter muito saldo não aumenta esse teto. O saldo é o quanto você tem, o teto é a
+   velocidade com que você pode gastar.
+3. Agora existem três janelas empilhadas, de sessão, de semana e de mês. Cada uma conta sozinha e
+   reinicia no seu próprio horário, então a semana ter acabado não diz nada sobre a sessão.
+4. A tela Seus tokens é nova. Ela lista todas as janelas em vigor e marca qual delas está segurando
+   você no momento. Isso importa porque zero por janela esgotada volta sozinho no relógio, e zero
+   por saldo acabado só um código de resgate resolve.
+5. Modelos que custam mais agora avisam antes. O aviso fica embaixo do seletor de modelo, na hora
+   em que você escolhe, e não depois que a cobrança já aconteceu.
+6. Foi corrigida a linha de cota que mostrava zero restantes sempre que o saldo do seu plano cobria
+   a sessão inteira, enquanto a tela de detalhes, a um toque de distância, mostrava milhões
+   disponíveis.
+7. Foi corrigida também uma contagem dobrada nessa mesma linha, que somava o saldo do plano a um
+   total que já incluía esse saldo.
 
-- Um snippet inserido no primeiro bloco de um evento vazio era salvo corretamente, mas sumia da tela
-  ao recarregar o editor. O bug era antigo e afetava também a aplicação manual da IA, o Modo
-  Automático e as execuções em segundo plano.
-- Itens das lojas de Bibliotecas, Receitas e Custom Views vinham com identificador em branco e eram
-  silenciosamente descartados de todas as listas.
+## Outras correções
 
----
+1. Um snippet colocado como primeiro bloco de um evento vazio era salvo certo, mas sumia da tela
+   quando você recarregava o editor. O problema era antigo e também afetava as mudanças aplicadas
+   pela IA, o Modo Automático e as execuções em segundo plano.
+2. Itens das lojas de bibliotecas, receitas e Custom Views vinham sem identificador e eram
+   descartados de todas as listas sem aviso nenhum.
 
 
 ## v7.2.0 — build 20260830.0052 · [baixar](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v7.2.0-build.20260830.0052/app-release.apk)
