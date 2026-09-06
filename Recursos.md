@@ -3,7 +3,7 @@
 Sketchware IA é um editor visual de apps Android (blocos + layout drag-and-drop) com dois assistentes de IA embutidos:
 
 - **AI Designer** — edita a árvore de layout (adicionar, mover, remover views, ajustar propriedades) a partir de instruções em texto.
-- **Logic Agent** — edita a lógica em blocos (variáveis, componentes, eventos, parâmetros) a partir de instruções em texto.
+- **Logic Agent** — edita a lógica em blocos (variáveis, componentes, eventos, parâmetros) a partir de instruções em texto. Também aceita a lógica descrita em Java e a transforma em blocos, inclusive uma Activity inteira de uma vez.
 
 Os dois assistentes compartilham alguns modos de trabalho:
 
@@ -14,6 +14,11 @@ Os dois assistentes compartilham alguns modos de trabalho:
 
 Outros recursos:
 
+- **Importar projeto do Android Studio** (experimental) — abre o ZIP de um projeto Java e XML e o
+  transforma num projeto do Sketchware: as telas remontadas no Editor de Layout, a lógica do
+  `onCreate` virando blocos, cada `setOnClickListener` virando o evento de clique do botão certo, e
+  o Firebase entrando como componente nativo. O que não vira bloco fica visível como bloco de
+  código fonte, no evento onde estava.
 - Conta com login, sessão persistente e revogação ao sair.
 - Tokens de IA creditados por código de resgate, com limites de sessão, semana e mês.
 - Seis lojas de conteúdo dentro do app: projetos, bibliotecas locais, snippets de lógica, receitas de IA, custom views e temas.
