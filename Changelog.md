@@ -2,6 +2,96 @@
 
 Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log completo de código).
 
+# v8.0.0, build 20260906.1323
+
+[Baixar o APK](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v8.0.0-build.20260906.1323/app-release.apk)
+
+Dá para trazer um projeto do Android Studio inteiro para dentro do app, com as telas montadas e
+a lógica virando blocos de verdade. E o Logic Agent aprendeu a escrever Java, inclusive uma
+Activity inteira que vira blocos em seguida.
+
+## Traga um projeto do Android Studio para dentro do app
+
+A novidade principal desta build. Pelo menu da aba Projects, em Importar projeto Android
+(experimental), você escolhe o ZIP de um projeto Java e XML e ele vira um projeto do Sketchware.
+
+1. As telas vêm inteiras. Os layouts XML são lidos e remontados no Editor de Layout, com os widgets
+   nas posições certas, e não como uma imagem ou um arquivo solto.
+2. A lógica vira blocos de verdade. O `onCreate` de cada Activity é lido de ponta a ponta, e o que
+   dá para expressar em blocos vira bloco: as variáveis, os `if`, os laços, as chamadas do dia a
+   dia.
+3. Cada `setOnClickListener` vira o evento de clique daquele botão, no lugar certo. Funciona nas
+   três formas que o código real usa: classe anônima, lambda, e o `implements OnClickListener` com
+   um `switch` no `v.getId()`.
+4. Métodos auxiliares sem argumento que o `onCreate` chama são abertos ali mesmo, então a lógica não
+   se perde atrás de um `private void setupViews()`.
+5. Nada é descartado em silêncio. A linha que não vira bloco fica visível como bloco de código
+   fonte, dentro do evento onde ela estava. A tela fica editável e continua rodando igual.
+
+### Firebase entra como componente, não como código
+
+1. O `google-services.json` do projeto é lido, e a biblioteca Firebase já vem configurada com a URL
+   do banco, a chave e o bucket.
+2. Os campos `FirebaseAuth` e `DatabaseReference` da Activity viram componentes de verdade, com os
+   blocos nativos de login, cadastro, recuperação de senha e escrita no banco.
+3. O corpo de um `addOnCompleteListener` é levado para o evento de conclusão do componente, que é
+   onde o Sketchware guarda isso. O `task.isSuccessful()` vira o argumento `success` do evento e a
+   mensagem de erro vira `errorMessage`, sem você mexer em nada.
+
+### Correções encontradas testando projetos reais do GitHub
+
+Foram oito projetos abertos de verdade no celular, e cada erro abaixo derrubava uma tela inteira.
+
+1. Layout antigo, de antes do AndroidX, era jogado fora inteiro. Agora entra normal, mesmo com uma
+   raiz que este app não conhece.
+2. Botão virava TextView na importação, e junto com ele sumia o evento de clique.
+3. Uma variável de texto era comparada como se fosse um Mapa, e a comparação nunca dava certo.
+4. O nome de uma variável dentro de um bloco era tratado como texto puro, então `email está vazio`
+   virava a comparação da palavra `email`, que nunca é vazia.
+5. A inicialização do Firebase virava um bloco de atribuição de texto que não compilava.
+6. Um `if` sem condição era aceito calado, e o teste inteiro sumia da tela.
+7. Os blocos importados eram gravados com um nome que o editor não lia de volta.
+
+## O Logic Agent agora escreve Java
+
+1. Você pode pedir a lógica em Java e ela vira blocos. O agente traduz o que você descreveu, e o
+   que não tem bloco correspondente é recusado e explicado, nunca enfiado como código cru.
+2. O agente pode escrever um arquivo Java ou Kotlin inteiro no projeto, na mesma árvore que o
+   Gerenciador de Java mostra. Serve para o que blocos não expressam: uma classe de apoio, um
+   adaptador, uma View customizada.
+3. Uma Activity inteira escrita assim pode virar blocos em seguida, usando a mesma conversão do
+   importador. É o caminho para montar uma tela grande de uma vez, e o resultado continua sendo
+   blocos editáveis no editor visual.
+4. O agente consegue ler de volta o Java que os blocos dele geram, então ele confere o que
+   realmente vai compilar em vez de confiar na memória.
+5. Um turno só agora liga vários eventos da mesma tela. Antes ele ficava preso no evento que você
+   abriu, e cada evento a mais era uma conversa nova, cobrada de novo.
+6. Ler o valor de uma variável dentro de um bloco passou a ser possível. Sem isso, algo tão comum
+   quanto `se o e-mail está vazio` não tinha forma em blocos.
+
+### Mais componentes e mais blocos
+
+1. O agente cria componentes de FirebaseStorage, com upload, download e os eventos de progresso.
+2. Cria também os componentes de anúncio do AdMob, Interstitial e Rewarded, com os eventos de
+   carregamento e de recompensa.
+3. Blocos que carregam um listener dentro deles são remontados corretamente: o clique em View, os
+   três botões de diálogo e a leitura de filhos do Firebase.
+4. `try`, `switch`, `return` e `continue` escritos em Java viram os blocos equivalentes.
+
+### Eventos dos widgets
+
+1. O evento de clique longo não podia ser criado pelos agentes de jeito nenhum, por uma diferença
+   de um espaço no nome interno dele. Agora funciona.
+2. As runs em segundo plano ganharam os blocos de BottomNavigationView, TabLayout,
+   SwipeRefreshLayout e CardView. Antes elas conseguiam criar o evento do menu inferior e depois
+   não tinham bloco nenhum para mexer no widget.
+
+## Outras correções
+
+1. Os planos de tokens do servidor aparecem dentro dos agentes.
+2. O seletor de arquivos não respondia quando você escolhia um arquivo só.
+3. ZIP que começa com `./` na raiz agora é descompactado normalmente.
+
 # v8.0.0, build 20260901.2020
 
 [Baixar o APK](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v8.0.0-build.20260901.2020/app-release.apk)
