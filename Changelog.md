@@ -2,6 +2,43 @@
 
 Resumo das mudanças recentes mais relevantes pra quem usa o app (não é log completo de código).
 
+# v8.0.0, build 20260919.1919
+
+[Baixar o APK](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v8.0.0-build.20260919.1919/app-release.apk)
+
+Atualizar o app de dentro do app ficou muito mais rápido, e a tela Sobre parou de oferecer duas
+portas para a mesma coisa.
+
+## O download da atualização agora é nosso
+
+O APK tem quase 180 MB, e até aqui ele vinha por uma conexão só, na fila do gerenciador de
+downloads do Android, que divide a banda com o que mais estiver baixando.
+
+1. Agora o app abre até seis conexões ao mesmo tempo, cada uma puxando um pedaço diferente do
+   arquivo. Em rede boa a diferença é de minutos.
+2. A tela mostra o progresso de verdade: quanto já baixou, o tamanho total e a velocidade naquele
+   instante. Dá para cancelar a qualquer momento.
+3. Se um pedaço falhar no meio, ele tenta de novo continuando de onde parou, em vez de recomeçar o
+   download inteiro.
+4. O arquivo vai para a pasta do próprio app, então nenhuma permissão de armazenamento é pedida.
+
+## A instalação avisa quando dá errado
+
+Antes o app entregava o APK para o instalador do sistema e não ficava sabendo de mais nada: se a
+instalação falhasse, a tela simplesmente voltava, sem explicação. Agora a instalação é acompanhada
+do começo ao fim e uma falha aparece como falha.
+
+As checagens de antes continuam: tamanho, checksum e assinatura são conferidos antes de qualquer
+coisa ser instalada, e um arquivo que não seja um Sketchware IA assinado é descartado.
+
+## Uma única porta para buscar atualização
+
+A tela Sobre tinha o botão *Check for Updates*, que só abria a página de releases no navegador, e
+logo abaixo o item *Buscar Atualizações*, que usava o atualizador de dentro do app. Ficou só o
+botão, que faz tudo sem sair do app — e agora ele aparece em português.
+
+---
+
 # v8.0.0, build 20260906.1323
 
 [Baixar o APK](https://github.com/viniciusdev772/sketchware-ia-releases/releases/download/v8.0.0-build.20260906.1323/app-release.apk)
